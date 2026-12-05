@@ -1,0 +1,13 @@
+ platform using DevOps tools.
+
+## Technologies
+
+- Linux
+- Git and GitHub
+- Jenkins
+- Maven
+- Docker
+- AWS
+- Terraform
+- Ansible
+- CloudWatch
