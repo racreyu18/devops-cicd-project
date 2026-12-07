@@ -57,14 +57,29 @@ pipeline {
             }
         }
 
-        stage('Verify Deployment') {
-            steps {
-                sh '''
-                    sleep 10
-                    curl -f http://localhost:${APP_PORT}/actuator/health
-                '''
-            }
-        }
+        
+stage('Verify Deployment') {
+    steps {
+        sh '''
+            echo "Waiting for application to become healthy..."
+
+            for i in $(seq 1 30); do
+                if curl -fsS http://localhost:${APP_PORT}/actuator/health; then
+                    echo "Application is healthy!"
+                    exit 0
+                fi
+
+                echo "Attempt $i: Application not ready. Retrying..."
+                sleep 2
+            done
+
+            echo "Application health check failed!"
+            docker logs ${CONTAINER_NAME}
+            exit 1
+        '''
+    }
+}
+
     }
 
     post {
